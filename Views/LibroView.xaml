@@ -1,0 +1,154 @@
+﻿<Window x:Class="TBD_RegistroBibliotecasConectado.Views.LibroView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:TBD_RegistroBibliotecasConectado.ViewModels"
+        Title="Registro de Biblioteca"
+        Height="600"
+        Width="950"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.DataContext>
+        <vm:LibroViewModel></vm:LibroViewModel>
+    </Window.DataContext>
+
+    <Grid Background="#EAF3FA" Margin="15">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="White"
+                CornerRadius="10"
+                Padding="15"
+                Margin="0,0,0,15">
+
+            <StackPanel>
+                <TextBlock Text="REGISTRO DE BIBLIOTECA"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Foreground="#1E3A5F"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,15"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Label Content="Título:" Grid.Row="0" Grid.Column="0"/>
+                    <TextBox Grid.Row="0" Grid.Column="1"
+                             Text="{Binding Titulo, UpdateSourceTrigger=PropertyChanged}"
+                             Margin="5"/>
+
+                    <Label Content="Autor:" Grid.Row="0" Grid.Column="2"/>
+                    <TextBox Grid.Row="0" Grid.Column="3"
+                             Text="{Binding Autor, UpdateSourceTrigger=PropertyChanged}"
+                             Margin="5"/>
+
+                    <Label Content="Editorial:" Grid.Row="1" Grid.Column="0"/>
+                    <TextBox Grid.Row="1" Grid.Column="1"
+                             Text="{Binding Editorial, UpdateSourceTrigger=PropertyChanged}"
+                             Margin="5"/>
+
+                    <Label Content="Año:" Grid.Row="1" Grid.Column="2"/>
+                    <TextBox Grid.Row="1" Grid.Column="3"
+                             Text="{Binding AnioTexto, UpdateSourceTrigger=PropertyChanged}"
+                             Margin="5"/>
+
+                    <Label Content="Categoría:" Grid.Row="2" Grid.Column="0"/>
+                    <TextBox Grid.Row="2" Grid.Column="1"
+                             Text="{Binding Categoria, UpdateSourceTrigger=PropertyChanged}"
+                             Margin="5"/>
+
+                    <Label Content="ISBN:" Grid.Row="2" Grid.Column="2"/>
+                    <TextBox Grid.Row="2" Grid.Column="3"
+                             Text="{Binding ISBN, UpdateSourceTrigger=PropertyChanged}"
+                             Margin="5"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="0,0,0,15">
+
+            <Button Content="Agregar Libro"
+                    Command="{Binding AgregarCommand}"
+                    Width="140"
+                    Height="35"
+                    Margin="5"
+                    Background="#A7E8BD"
+                    FontWeight="Bold"/>
+
+            <Button Content="Eliminar Libro"
+                    Command="{Binding EliminarCommand}"
+                    Width="140"
+                    Height="35"
+                    Margin="5"
+                    Background="#F5AAAA"
+                    FontWeight="Bold"/>
+
+        </StackPanel>
+
+        <Border Grid.Row="2"
+                Background="White"
+                CornerRadius="10"
+                Padding="10">
+
+            <DataGrid ItemsSource="{Binding ListaLibro}"
+                      SelectedItem="{Binding LibroSeleccionado}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      CanUserAddRows="False"
+                      AlternatingRowBackground="#EAF3FA">
+
+                <DataGrid.Columns>
+
+                    <DataGridTextColumn Header="ID"
+                                        Binding="{Binding IDLibro}"
+                                        Width="55"/>
+
+                    <DataGridTextColumn Header="Título"
+                                        Binding="{Binding Titulo}"
+                                        Width="*"/>
+
+                    <DataGridTextColumn Header="Autor"
+                                        Binding="{Binding Autor}"
+                                        Width="*"/>
+
+                    <DataGridTextColumn Header="Editorial"
+                                        Binding="{Binding Editorial}"
+                                        Width="*"/>
+
+                    <DataGridTextColumn Header="Año"
+                                        Binding="{Binding AnioPublicacion}"
+                                        Width="75"/>
+
+                    <DataGridTextColumn Header="Categoría"
+                                        Binding="{Binding Categoria}"
+                                        Width="*"/>
+
+                    <DataGridTextColumn Header="ISBN"
+                                        Binding="{Binding ISBN}"
+                                        Width="130"/>
+
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+    </Grid>
+</Window>
