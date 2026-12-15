@@ -1,161 +1,58 @@
-﻿
-using CommunityToolkit.Mvvm.Input;
-using TBD_RegistroBibliotecasConectado.Models;
-using TBD_RegistroBibliotecasConectado.Data;
+﻿using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Windows.Input;
 using System.Windows;
+using System.Windows.Input;
+using TBD_RegistroBibliotecasConectado.Data;
+using TBD_RegistroBibliotecasConectado.Models;
 
 namespace TBD_RegistroBibliotecasConectado.ViewModels
 {
     public class LibroViewModel : INotifyPropertyChanged
     {
-        Libro? libro;
-        string titulo = "";
-        string autor = "";
-        string editorial = "";
-        string anioTexto = "";
-        string categoria = "";
-        string isbn = "";
+        public event PropertyChangedEventHandler? PropertyChanged;
+        public ICommand EliminarCommand { get; set; }
 
-        LibroService context = new LibroService();
+        private string error = "";
+        private Libro? libroSeleccionado;
+        private ObservableCollection<Libro> listaLibro = new();
 
-        public ObservableCollection<Libro> ListaLibro { get; set; }
-
-        public string Titulo
+        public string Error
         {
-            get { return titulo; }
-            set
-            {
-                titulo = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Titulo)));
-            }
-        }
-
-        public string Autor
-        {
-            get { return autor; }
-            set
-            {
-                autor = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Autor)));
-            }
-        }
-
-        public string Editorial
-        {
-            get { return editorial; }
-            set
-            {
-                editorial = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Editorial)));
-            }
-        }
-
-        public string AnioTexto
-        {
-            get { return anioTexto; }
-            set
-            {
-                anioTexto = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AnioTexto)));
-            }
-        }
-
-        public string Categoria
-        {
-            get { return categoria; }
-            set
-            {
-                categoria = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Categoria)));
-            }
-        }
-
-        public string ISBN
-        {
-            get { return isbn; }
-            set
-            {
-                isbn = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ISBN)));
-            }
+            get { return error; }
+            set { error = value; PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Error))); }
         }
 
         public Libro? LibroSeleccionado
         {
-            get { return libro; }
-            set
-            {
-                libro = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(LibroSeleccionado)));
-            }
+            get { return libroSeleccionado; }
+            set { libroSeleccionado = value; PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(LibroSeleccionado))); }
         }
 
-        public ICommand AgregarCommand { get; set; }
-        public ICommand EliminarCommand { get; set; }
+        public ObservableCollection<Libro> ListaLibro
+        {
+            get { return listaLibro; }
+            set { listaLibro = value; PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ListaLibro))); }
+        }
+
+        LibroService context = new();
 
         public LibroViewModel()
         {
-            ListaLibro = new ObservableCollection<Libro>(context.ObtenerDatos());
-
-            AgregarCommand = new RelayCommand(Agregar);
             EliminarCommand = new RelayCommand(Eliminar);
+            Cargar();
         }
 
-        public event PropertyChangedEventHandler? PropertyChanged;
-
-        public void Agregar()
+        public void Cargar()
         {
-            if (string.IsNullOrWhiteSpace(Titulo) ||
-                string.IsNullOrWhiteSpace(Autor) ||
-                string.IsNullOrWhiteSpace(ISBN))
-            {
-                MessageBox.Show("Complete los campos obligatorios.");
-                return;
-            }
-
-            int? anio = null;
-
-            if (!string.IsNullOrWhiteSpace(AnioTexto))
-            {
-                if (!int.TryParse(AnioTexto, out int resultado))
-                {
-                    MessageBox.Show("Ingrese un año válido.");
-                    return;
-                }
-
-                anio = resultado;
-            }
-
             try
             {
-                Libro nuevoLibro = new Libro()
-                {
-                    Titulo = Titulo,
-                    Autor = Autor,
-                    Editorial = Editorial,
-                    AnioPublicacion = anio,
-                    Categoria = Categoria,
-                    ISBN = ISBN
-                };
-
-                context.AgregarDato(nuevoLibro);
-                ListaLibro.Add(nuevoLibro);
-
-                Titulo = "";
-                Autor = "";
-                Editorial = "";
-                AnioTexto = "";
-                Categoria = "";
-                ISBN = "";
-
-                MessageBox.Show("Libro agregado correctamente.");
+                ListaLibro = new ObservableCollection<Libro>(context.ObtenerDatos());
+                Error = string.Empty;
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al agregar: " + ex.Message);
+                Error = ex.Message;
             }
         }
 
@@ -163,26 +60,23 @@ namespace TBD_RegistroBibliotecasConectado.ViewModels
         {
             if (LibroSeleccionado == null)
             {
-                MessageBox.Show("Seleccione un libro.");
+                Error = "Selecciona un libro para eliminar";
                 return;
             }
-              
+
+            if (MessageBox.Show("¿Desea eliminar este libro?", "Confirmar", MessageBoxButton.YesNo) == MessageBoxResult.No)
+            {
+                return;
+            }
+
             try
             {
-                if (MessageBox.Show("¿Desea eliminar este libro?",
-                    "Confirmar", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
-                {
-                    context.EliminarDato(LibroSeleccionado.IdLibro);
-
-                    ListaLibro.Remove(LibroSeleccionado);
-                    LibroSeleccionado = null;
-
-                    MessageBox.Show("Libro eliminado correctamente.");
-                }
+                context.EliminarDato(LibroSeleccionado.IdLibro);
+                Cargar();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al eliminar: " + ex.Message);
+                Error = ex.Message;
             }
         }
     }

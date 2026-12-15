@@ -1,0 +1,57 @@
+﻿<UserControl x:Class="TBD_RegistroBibliotecasConectado.Views.AgregarView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:TBD_RegistroBibliotecasConectado.Views"
+             mc:Ignorable="d" Background="#F2E6D8"
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Border Background="#FFFFFF" CornerRadius="10" Padding="20" Margin="15" VerticalAlignment="Top">
+        <StackPanel>
+            <TextBlock FontSize="17" FontWeight="Bold" Foreground="#4B1F2A" Margin="0,0,0,15">Información del libro</TextBlock>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,10,10">
+                    <TextBlock FontWeight="Bold" Foreground="#873C48" Margin="0,0,0,4">Título</TextBlock>
+                    <TextBox Text="{Binding Libro.Titulo}" MaxLength="180" Height="26" Padding="4,3" BorderBrush="#C9A98A"></TextBox>
+                </StackPanel>
+                <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,10,10">
+                    <TextBlock FontWeight="Bold" Foreground="#873C48" Margin="0,0,0,4">Autor</TextBlock>
+                    <TextBox Text="{Binding Libro.Autor}" MaxLength="150" Height="26" Padding="4,3" BorderBrush="#C9A98A"></TextBox>
+                </StackPanel>
+                <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,10">
+                    <TextBlock FontWeight="Bold" Foreground="#873C48" Margin="0,0,0,4">Editorial</TextBlock>
+                    <TextBox Text="{Binding Libro.Editorial}" MaxLength="120" Height="26" Padding="4,3" BorderBrush="#C9A98A"></TextBox>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,10,0">
+                    <TextBlock FontWeight="Bold" Foreground="#873C48" Margin="0,0,0,4">Año de publicación</TextBlock>
+                    <TextBox Text="{Binding Anio}" MaxLength="4" Height="26" Padding="4,3" BorderBrush="#C9A98A"></TextBox>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,0,10,0">
+                    <TextBlock FontWeight="Bold" Foreground="#873C48" Margin="0,0,0,4">Categoría</TextBlock>
+                    <TextBox Text="{Binding Libro.Categoria}" MaxLength="100" Height="26" Padding="4,3" BorderBrush="#C9A98A"></TextBox>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="2">
+                    <TextBlock FontWeight="Bold" Foreground="#873C48" Margin="0,0,0,4">ISBN</TextBlock>
+                    <TextBox Text="{Binding Libro.ISBN}" MaxLength="20" Height="26" Padding="4,3" BorderBrush="#C9A98A"></TextBox>
+                </StackPanel>
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                <TextBlock Text="{Binding Error}" Foreground="#873C48" VerticalAlignment="Center"></TextBlock>
+                <Button Command="{Binding CancelarCommand}" Height="26" Padding="12,0" Margin="10,0,0,0" BorderThickness="0" Background="#C9A98A" Foreground="#000000">Cancelar</Button>
+                <Button Command="{Binding GuardarCommand}" Height="26" Padding="12,0" Margin="10,0,0,0" BorderThickness="0" Background="#873C48" Foreground="#FFFFFF">Guardar</Button>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

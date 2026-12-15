@@ -1,7 +1,5 @@
-﻿
+﻿using MySqlConnector;
 using TBD_RegistroBibliotecasConectado.Models;
-using System.Collections.Generic;
-using MySqlConnector;
 
 namespace TBD_RegistroBibliotecasConectado.Data
 {
@@ -14,7 +12,7 @@ namespace TBD_RegistroBibliotecasConectado.Data
             List<Libro> lista = new();
 
             using (var conexion = new MySqlConnection(cadenaConexion))
-            using (var comando = new MySqlCommand("SELECT * FROM libros", conexion))
+            using (var comando = new MySqlCommand("SELECT * FROM Libros", conexion))
             {
                 conexion.Open();
 
@@ -23,23 +21,13 @@ namespace TBD_RegistroBibliotecasConectado.Data
                     while (lector.Read())
                     {
                         Libro l = new Libro();
-
-                        l.IdLibro = lector.GetInt32(lector.GetOrdinal("IDLibro"));
-                        l.Titulo = lector.GetString(lector.GetOrdinal("Titulo"));
-                        l.Autor = lector.GetString(lector.GetOrdinal("Autor"));
-
-                        int colEditorial = lector.GetOrdinal("Editorial");
-                        l.Editorial = lector.IsDBNull(colEditorial) ? null : lector.GetString(colEditorial);
-
-                        int colAnio = lector.GetOrdinal("AnioPublicacion");
-                        l.AnioPublicacion = lector.IsDBNull(colAnio) ? null : lector.GetInt32(colAnio);
-
-                        int colCat = lector.GetOrdinal("Categoria");
-                        l.Categoria = lector.IsDBNull(colCat) ? null : lector.GetString(colCat);
-
-                        int colIsbn = lector.GetOrdinal("ISBN");
-                        l.ISBN = lector.IsDBNull(colIsbn) ? null : lector.GetString(colIsbn);
-
+                        l.IdLibro = lector.GetInt32("IdLibro");
+                        l.Titulo = lector.GetString("Titulo");
+                        l.Autor = lector.GetString("Autor");
+                        l.Editorial = lector["Editorial"] as string;
+                        l.AnioPublicacion = lector["AnioPublicacion"] as short?;
+                        l.Categoria = lector["Categoria"] as string;
+                        l.ISBN = lector["ISBN"] as string;
                         lista.Add(l);
                     }
                 }
@@ -51,14 +39,14 @@ namespace TBD_RegistroBibliotecasConectado.Data
         public void AgregarDato(Libro l)
         {
             using (var conexion = new MySqlConnection(cadenaConexion))
-            using (var comando = new MySqlCommand("INSERT INTO libros (Titulo, Autor, Editorial, AnioPublicacion, Categoria, ISBN) VALUES (@titulo, @autor, @editorial, @anio, @categoria, @isbn)", conexion))
+            using (var comando = new MySqlCommand("INSERT INTO Libros (Titulo, Autor, Editorial, AnioPublicacion, Categoria, ISBN) VALUES (@titulo, @autor, @editorial, @anio, @categoria, @isbn)", conexion))
             {
                 comando.Parameters.AddWithValue("@titulo", l.Titulo);
                 comando.Parameters.AddWithValue("@autor", l.Autor);
                 comando.Parameters.AddWithValue("@editorial", l.Editorial);
                 comando.Parameters.AddWithValue("@anio", l.AnioPublicacion);
                 comando.Parameters.AddWithValue("@categoria", l.Categoria);
-                comando.Parameters.AddWithValue("@isbn", l.ISBN);
+                comando.Parameters.AddWithValue("@isbn", string.IsNullOrWhiteSpace(l.ISBN) ? null : l.ISBN);
 
                 conexion.Open();
                 comando.ExecuteNonQuery();
@@ -68,7 +56,7 @@ namespace TBD_RegistroBibliotecasConectado.Data
         public void EliminarDato(int id)
         {
             using (var conexion = new MySqlConnection(cadenaConexion))
-            using (var comando = new MySqlCommand("DELETE FROM libros WHERE IDLibro = @id", conexion))
+            using (var comando = new MySqlCommand("DELETE FROM Libros WHERE IdLibro = @id", conexion))
             {
                 comando.Parameters.AddWithValue("@id", id);
 
